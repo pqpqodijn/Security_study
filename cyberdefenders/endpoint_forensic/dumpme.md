@@ -8,10 +8,12 @@
 
 
   ### Q1. What is the SHA1 hash of Triage-Memory.mem (memory dump)?
-      1. 
+      1. 저장한 파일을 hashcalc 도구로 SHA1을 얻어내면 됨
+	  	-> c95e8cc8c946f95a109ea8e47a6800de10a27abd
 
   ### Q2. What volatility profile is the most appropriate for this machine? (ex: Win10x86_14393)
-      1. 
+      1. 처음에 volatility3로 분석을 시도함 -> 분석이 안된다는 오류가 떠서 volatility profile에 대해서 검색해봄
+	  		volatility에서 정한 dump한 파일에 대한 정보 설정 파일이 voalti
 
   ### Q3. What was the process ID of notepad.exe?
       1. 
