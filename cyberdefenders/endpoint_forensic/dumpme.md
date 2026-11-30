@@ -13,16 +13,34 @@
 
   ### Q2. What volatility profile is the most appropriate for this machine? (ex: Win10x86_14393)
       1. 처음에 volatility3로 분석을 시도함 -> 분석이 안된다는 오류가 떠서 volatility profile에 대해서 검색해봄
-	  		volatility에서 정한 dump한 파일에 대한 정보 설정 파일이 voalti
+	  		• volatility에서 정한 dump한 파일에 대한 정보 설정 파일이 voaltility profile이라는 것을 알게됨 -> 특히 volatility2로 확인 가능
+	  2. volatility2를 다운받아서 분석함
+	  		• vol2 -f "/mnt/d/65-DumpMe/temp_extract_dir/Triage-Memory.mem" imageinfo
+		-> Win7SP1x64
 
   ### Q3. What was the process ID of notepad.exe?
-      1. 
+      1. PID관련된 명령어들은 pslist, psscan, pstree등이 있어서 여러개로 교차검증 하면서 확인해봄
+	  		• 0x000000013e8f9060 notepad.exe        3032   1432 0x000000007de76000 2019-03-22 05:32:22 UTC+0000  (psscan)
+			• 0xfffffa80054f9060:notepad.exe        3032   1432      1     60 2019-03-22 05:32:22 UTC+0000(pstree)
+			• 0xfffffa80054f9060 notepad.exe        3032   1432      1       60      1      0 2019-03-22 05:32:22 UTC+0000(pslist)
+	  	-> 3032
 
   ### Q4. Name the child process of wscript.exe.
-      1. 
-
+      1. 부모 및 자식 구조를 확인할려면 pstree 사용해야함
+	  		• 0xfffffa8004905620:hfs.exe           3952(PID)    1432(PPID)      6    214 2019-03-22 05:34:51 UTC+0000
+			• 0xfffffa8005a80060:wscript.exe       5116   		3952      		8    312 2019-03-22 05:35:32 UTC+0000
+			• 0xfffffa8005a1d9e0:UWkpjFjDzM.exe    3496   		5116      		5    109 2019-03-22 05:35:33 UTC+0000
+	  2. 기준이 되는 PID는 5116이고 이게 PPID인 프로세스를 찾으면 됨
+	  	-> UWkpjFjDzM.exe 
+		
   ### Q5. What was the IP address of the machine at the time the RAM dump was created?
-      1. 
+      1. IP address에 관한 것이니 netscan을 이용해서 당시 관련된 IP address을 분석함
+	  2. 확인 할 IP는 local address에 해당하는 값들을 확인하면 됨
+	  		• 10.0.0.101, 127.0.0.1 두가지 IP 발견
+	  3. UWkpjFjDzM.exe로 이름이 이상함, state 또한 established로 그 당시 살아있는 IP임, OUTLOOK이나 Chrome등 외부랑 연결하는 IP임을 확인함
+	  		• 외부에서 dump시도한 것으로 확인
+			• 또한 127.0.0.1 같은 127.0.0.0대역은 외부 연결이 아닌 호스트 내부 즉 자기자신과 소통시 사용하는 대역임을 검색해서 확인함
+	  	-> 10.0.0.101
 
   ### Q6. Based on the answer regarding the infected PID, can you determine the IP of the attacker?
       1. 
@@ -70,9 +88,8 @@
 
 
 ### 소감
-1. 리눅스의 구조에 대해서 잘 몰랐는데 이번 기회로 기본 틀은 이해한 것 같다.
-2. 리눅스의 간단하고 중요하게 봐야하는 명령어에 대해서 좀 더 찾아봐야 할 것 같다.(무작정 암기보다는 문제를 직접 풀면서...)
-3. 이렇게 새로운 문제를 푸는건 어렵지만 새롭게 내용을 배운다는 점에서 재미를 느낀다.
+1. 127대역은 보통 외부와 연결하지 않는 대역임을 알게됨
+2. 
 
 
        
