@@ -43,8 +43,23 @@
        > ControlSet001\Control\Windows
      • 유저 : 1005(user1), 1006(hacker)
        > Domains\Account\Users
-  
 
+  ## 2. 공격 표면
+  	1. 일단 어느 곳으로 침투가 가능한지 생각해 봤을 때 경험상 IP 혹은 특정 애플리케이션으로 많이 들어왔던 것 같음
+	
+		• 애플리케이션
+			1. Oracle VM VirtualBox Guest Additions 4.3.30, XAMPP, Microsoft Visual C++ 2008 Redistributable - x86 9.0.21022(총 3개 발견)
+				> 외부에 입력을 받는 것만 걸러내면 XAMPP만 남음(Apache(웹 서버) + MySQL(DB) + PHP를 한 번에 설치하는 패키지)
+				> Microsoft\Windows\CurrentVersion\Uninstall
+		• IP(listening, established 찾기)
+			1. httpd.exe(appache 관련) -> listening
+			2. FileZilla Server(파일 전송 서버) -> listening
+			3. mysqld.exe
+			4. svchost.exe는 established인데 이는 윈도우 기본 서비스라 정상으로 추측
+				> netscan
+		• fDenyTSConnections : 1 -> 원격 데스크톱 접속 거부로 설정됨 확인
+				> SYSTEM\ControlSet00X\Contro \Terminal Server
+			
 
 
 
