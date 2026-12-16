@@ -31,6 +31,7 @@
 
 ## 1. 시스템 파악
   1. clean하게 만든 SYSTEM, SOFTWARE, SAM registry로 시스템 정보들을 확인함
+     
      • computername : WIN-L0ZZQ76PMUF
        > ControlSet001\Control\ComputerName\ComputerName
      • active Time zone : 420
@@ -52,13 +53,51 @@
 				> 외부에 입력을 받는 것만 걸러내면 XAMPP만 남음(Apache(웹 서버) + MySQL(DB) + PHP를 한 번에 설치하는 패키지)
 				> Microsoft\Windows\CurrentVersion\Uninstall
 		• IP(listening, established 찾기)
-			1. httpd.exe(appache 관련) -> listening
+			1. httpd.exe(appache 관련, PID : 2796) -> listening
 			2. FileZilla Server(파일 전송 서버) -> listening
 			3. mysqld.exe
 			4. svchost.exe는 established인데 이는 윈도우 기본 서비스라 정상으로 추측
 				> netscan
 		• fDenyTSConnections : 1 -> 원격 데스크톱 접속 거부로 설정됨 확인
-				> SYSTEM\ControlSet00X\Contro \Terminal Server
+				> SYSTEM\ControlSet00X\Contro\Terminal Server
+	2. 시나리오에서 웹 사이트를 통해 해킹 당했다고 하니 XAMPP의 Apache(httpd)에서 해킹 당했을 가능성이 높음
+			> C:/xampp/apache/conf/httpd.conf
+		• XAMPP가 Apache라는 웹 사이트를 띄우는 것이고 httpd에서 실제로 문이 listening 상태로 열려 있기 때문
+			> ServerRoot "C:/xampp/apache"
+			> DocumentRoot "C:/xampp/htdocs" -> 웹 루트(즉 웹 파일들 분석)
+			> ErrorLog "logs/error.log -> C:/xampp/apach/logs/error.log -> 에러 분석시 필요
+			> CustomLog "logs/access.log" combined -> C:/xampp/apach/logs/access.log -> 출입 기록
+## 3. 발견한 로그들 분석
+	1. access.log 부터 분석하기
+		• 기본적으로 이런 GET, POST같은 경우 SQL injection인 경우를 겪어봐서 %28(== "(")와 같은 keyword를 기준으로 검색해봄
+			> 192.168.56.102 이놈이 범인일 확률 높으니 이 IP를 토대로 분석하기(claude를 통해 해당 IP만 필터링 해서 출력함)
+			> 시(긴 공백) · 누(ip 혹은 도구 변화) · 어(공격 페이지 변화)를 가지고 로그들의 큰 틀을 나눔
+
+				1. 처음 접속
+				2. 시간대 변경(날짜가 바뀜)
+				3. 사용한 도구가 msie로 바뀜
+				4. 사용하는 도구가 다시 firefox로 바뀜
+				5. "어"에 해당되는 분석하는 파일이 /fi로 바뀜
+				6. 분석하는 파일이 /sqli로 바뀜
+				7. 사용하는 도구가 sqlmap으로 바뀜
+				8. 분석하는 파일이 /login.php -> /sqli로 바뀜
+				9. 시간대 변경 + 사용하는 도구 firefox로 변경
+				10. 사용하는 도구 sqlmap으로 바뀜
+				11. 사용하는 도구 firefox로 바뀜
+		
+		• 큰 틀은 구분 했지만 내용 해석이 힘들어서 cluade에게 부탁하니 msie를 사용하는 곳에서 크롤링(페이지 분석)이 발생했는데 이때 없던 새로 생기고 지운 파일들과 새로 만든 폴더를 중점으로 알려줌
+			1	tmpukudk.php	C:\xampp\htdocs\	sqlmap이 만든 업로더 (삭제됨)
+			2	tmpbiwuc.php	C:\xampp\htdocs\	sqlmap이 만든 웹셸 (삭제됨)
+			3	tmpudvfh.php	C:\xampp\htdocs\	sqlmap 2회차 업로더 (삭제됨)
+			4	tmpbrjvl.php	C:\xampp\htdocs\	sqlmap 2회차 웹셸 (삭제됨)
+			5	phpshell.php	C:\xampp\htdocs\dvwa\hackable\uploads\	업로드한 웹셸, dir·mkdir 실행
+			6	c99.php	C:\xampp\htdocs\dvwa\	가장 중요. 만든 요청이 로그에 없음 → 출처 확인 필요
+			7	phpshell2.php	C:\xampp\htdocs\dvwa\hackable\uploads\	마지막으로 업로드한 웹셸
+				+	abc (폴더)	…\uploads\abc (추정)	mkdir 성공 증거
+			이고 FTK imager를 통해 각 파일 위치에 가서 실제로 있는지랑 생성 시간을 로그랑 비교해보니 tmp*.php는 사라져서 그런지 확인 안되고(추후 의심스러우면 $MFT파일로 확인하기) C99.php는 동일 폴더 내부에 있는 것들보다 훨씬 이른 2012/06/09로 수상함. 마지막으로 phpshell2.php는 creation 시간이 맞음
+			
+		
+
 			
 
 
