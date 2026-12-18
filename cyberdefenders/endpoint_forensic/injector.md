@@ -13,8 +13,6 @@
 
 
 
-
-
 	
 ##  분석 환경 및 자료 (사용한 OS, 도구와 버전, 각 도구를 쓴 용도)
 	> FTK imager, RegistryExplorer, volatility3
@@ -67,14 +65,42 @@
 	5. httpd.conf를 찾아서 보니 error.log랑 access.log에 대해서 봐야 할 것 같음
 		<img width="377" height="80" alt="image" src="https://github.com/user-attachments/assets/21e03e05-b020-44a6-bb83-e8d0242a9118" />
 		<img width="291" height="102" alt="image" src="https://github.com/user-attachments/assets/1b204750-daf6-4d1a-b305-792fde3e435c" />
-	6.
-
-
-
+	
 
 
 	
-공격자 특정 (공격자 IP를 골라낸 방법, 정상 요청과 구분한 기준, 그 IP의 요청을 시간순으로 본 결과)
+## 공격자 특정 (공격자 IP를 골라낸 방법, 정상 요청과 구분한 기준, 그 IP의 요청을 시간순으로 본 결과)
+	1. access.log를 봤는데 여러 IP가 있었고 똑같은 IP가 중복으로 많이 있는 것들을 추려보니 192.168.56.102로 확인됨
+	2. claude를 통해 해당 ip만 나오게 출력했고 시간, 시(긴 공백) · 누(ip 혹은 도구 변화) · 어(공격 페이지 변화)를 가지고 로그들의 큰 틀을 나눔
+		> 		1  처음 접속
+				2  시간대 변경(날짜가 바뀜)
+				3  사용한 도구가 msie로 바뀜
+				4  사용하는 도구가 다시 firefox로 바뀜
+				5  "어"에 해당되는 분석하는 파일이 /fi로 바뀜
+				6  분석하는 파일이 /sqli로 바뀜
+				7  사용하는 도구가 sqlmap으로 바뀜
+				8  분석하는 파일이 /login.php -> /sqli로 바뀜
+				9  시간대 변경 + 사용하는 도구 firefox로 변경
+				10  사용하는 도구 sqlmap으로 바뀜
+				11  사용하는 도구 firefox로 바뀜
+	3.  큰 틀은 구분 했지만 내용 해석이 힘들어서 cluade에게 해석을 부탁하니 msie를 사용하는 곳에서 크롤링(페이지 분석)이 발생했는데 이때 없던 새로 생기고 지운 파일들과 새로 만든 폴더를 중점으로 알려줌
+			1	tmpukudk.php	C:\xampp\htdocs\	sqlmap이 만든 업로더 (삭제됨)
+			2	tmpbiwuc.php	C:\xampp\htdocs\	sqlmap이 만든 웹셸 (삭제됨)
+			3	tmpudvfh.php	C:\xampp\htdocs\	sqlmap 2회차 업로더 (삭제됨)
+			4	tmpbrjvl.php	C:\xampp\htdocs\	sqlmap 2회차 웹셸 (삭제됨)
+			5	phpshell.php	C:\xampp\htdocs\dvwa\hackable\uploads\	업로드한 웹셸, dir·mkdir 실행
+			6	c99.php	C:\xampp\htdocs\dvwa\	가장 중요. 만든 요청이 로그에 없음 → 출처 확인 필요
+			7	phpshell2.php	C:\xampp\htdocs\dvwa\hackable\uploads\	마지막으로 업로드한 웹셸
+			8	abc (폴더)	…\uploads\abc (추정)	mkdir 성공 증거
+			9 	LFI(local File Inclusion)이라고 웹에서 입력하는 요청을 변형하여 내부 파일들을 볼 수 있는 방식도 사용됨
+				<img width="1243" height="149" alt="image" src="https://github.com/user-attachments/assets/cd9bb196-7558-44eb-9f6e-991ae0827f3a" />
+
+	4. 새로 생긴 파일들의 상위 폴더들이 신기한게 많아서 검색해봄
+		> htdocs는 XAMPP 웹 서버가 웹 사이트 파일들을 불러오는 기본 폴더(웹 루트)이며, DVWA는 이 폴더 안에 넣어서 실행하는 모의해킹 실습용 웹 애플리케이션인 것을 알게됨
+				
+
+
+	
 공격 종류 분류 (요청들을 SQLi·LFI·파일 업로드·명령 주입 등으로 나눈 기준, 공격별 대표 요청, 인코딩을 푼 방법, 공격 도구를 썼다고 본 근거)
 공격 결과 확인 (로그에 나온 파일이 디스크에 실제로 있었는지, 파일 해시, 코드가 하는 일, 웹셸로 실행한 명령과 그 의미)
 서버 안에서 한 일 (로그로 알 수 없어 메모리로 넘어간 이유, 그 프로세스를 고른 이유, 덤프·검색 방법과 검색어를 정한 이유, 찾은 명령을 풀어 쓴 결과)
