@@ -38,7 +38,7 @@
        		> Microsoft\Windows NT\CurrentVersion
     	• 종료 시간 : 24-09-82-5F-86-ED-D0-01 -> 2015년 9월 12일 18:10:57 -> 2015년 9월 12일 11:10:57(local time, UTC기준)
        		> ControlSet001\Control\Windows
-     	• 유저 : 500, 501(둘 다 관리자 계정인 듯) 1005(user1), 1006(hacker) 
+     	• 유저 : 500, 501(Guest 계정인 듯) 1005(user1), 1006(hacker) 
        		> Domains\Account\Users
 			> 1005랑 1006의 생성된 시점이 약 20초 차이로 수상함
 			
@@ -60,7 +60,7 @@
 				4. svchost.exe는 established인데 이는 윈도우 기본 서비스라 정상으로 추측
 			2. 여기서도 동일하게 인터넷에 검색해보니 웹이랑 관련된 것은 httpd.exe(appache 관련), FileZilla Server, mysqld.exe로 확인됨
 	2. XAMPP에 대해서 찾아보니 웹 사이트 만들 때 사용하는 종합 파일이고 이 안에 Appache가 중요하게 엮여있는 것을 확인!
-	3. httpd.exe라는 열려있는 문을 통해 들어온 것인가 추측(실제로 local port쪽의 포트 숫자 크기가 커서 사용자가 먼저 연결하려는 것으로 추측)
+	3. httpd.exe라는 열려있는 문을 통해 들어온 것인가 추측
 	4. httpd는 찾아보니 웹 서버 프로그램이고 이를 확인할 때 로그들을 보면 좋은데 로그들의 경로는 httpd.conf라는 설정 파일에 있는 것을 알게됨
 	5. httpd.conf를 찾아서 보니 error.log랑 access.log에 대해서 봐야 할 것 같음
 		<img width="377" height="80" alt="image" src="https://github.com/user-attachments/assets/21e03e05-b020-44a6-bb83-e8d0242a9118" />
@@ -83,7 +83,9 @@
 				9  시간대 변경 + 사용하는 도구 firefox로 변경
 				10  사용하는 도구 sqlmap으로 바뀜
 				11  사용하는 도구 firefox로 바뀜
-	3.  큰 틀은 구분 했지만 내용 해석이 힘들어서 cluade에게 해석을 부탁하니 msie를 사용하는 곳에서 크롤링(페이지 분석)이 발생했는데 이때 없던 새로 생기고 지운 파일들과 새로 만든 폴더를 중점으로 알려줌
+
+## 공격 종류 분류 (요청들을 SQLi·LFI·파일 업로드·명령 주입 등으로 나눈 기준, 공격별 대표 요청, 인코딩을 푼 방법, 공격 도구를 썼다고 본 근거)				
+	1.  큰 틀은 구분 했지만 내용 해석이 힘들어서 cluade에게 해석을 부탁하니 msie를 사용하는 곳에서 크롤링(페이지 분석)이 발생했는데 이때 없던 새로 생기고 지운 파일들과 새로 만든 폴더를 중점으로 알려줌
 			1	tmpukudk.php	C:\xampp\htdocs\	sqlmap이 만든 업로더 (삭제됨)
 			2	tmpbiwuc.php	C:\xampp\htdocs\	sqlmap이 만든 웹셸 (삭제됨)
 			3	tmpudvfh.php	C:\xampp\htdocs\	sqlmap 2회차 업로더 (삭제됨)
@@ -94,14 +96,15 @@
 			8	abc (폴더)	…\uploads\abc (추정)	mkdir 성공 증거
 			9 	LFI(local File Inclusion)이라고 웹에서 입력하는 요청을 변형하여 내부 파일들을 볼 수 있는 방식도 사용됨
 				<img width="1243" height="149" alt="image" src="https://github.com/user-attachments/assets/cd9bb196-7558-44eb-9f6e-991ae0827f3a" />
+			10 SQL Injectino 발생
 
-	4. 새로 생긴 파일들의 상위 폴더들이 신기한게 많아서 검색해봄
+	2. 새로 생긴 파일들의 상위 폴더들이 신기한게 많아서 검색해봄
 		> htdocs는 XAMPP 웹 서버가 웹 사이트 파일들을 불러오는 기본 폴더(웹 루트)이며, DVWA는 이 폴더 안에 넣어서 실행하는 모의해킹 실습용 웹 애플리케이션인 것을 알게됨
 				
 
 
 	
-공격 종류 분류 (요청들을 SQLi·LFI·파일 업로드·명령 주입 등으로 나눈 기준, 공격별 대표 요청, 인코딩을 푼 방법, 공격 도구를 썼다고 본 근거)
+## 공격 종류 분류 (요청들을 SQLi·LFI·파일 업로드·명령 주입 등으로 나눈 기준, 공격별 대표 요청, 인코딩을 푼 방법, 공격 도구를 썼다고 본 근거)
 공격 결과 확인 (로그에 나온 파일이 디스크에 실제로 있었는지, 파일 해시, 코드가 하는 일, 웹셸로 실행한 명령과 그 의미)
 서버 안에서 한 일 (로그로 알 수 없어 메모리로 넘어간 이유, 그 프로세스를 고른 이유, 덤프·검색 방법과 검색어를 정한 이유, 찾은 명령을 풀어 쓴 결과)
 지속성 (공격자가 남긴 계정·권한·방화벽 변경, 공격자 것이라고 판단한 근거 여러 개와 각각이 증명하는 것, 확인하지 못한 부분, 해당 MITRE ATT&CK 기법과 고른 이유)
