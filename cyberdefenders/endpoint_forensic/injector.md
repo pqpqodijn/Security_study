@@ -7,7 +7,7 @@
 ---
 먼저 문제 풀기에 앞서 이번 write up은 cyberdefenders의 문제들을 다 풀어보고 문항들의 흐름을 참고해서 다시 처음부터 분석해보는 식으로 작성되었습니다.(with cluade 조언)
 
-## senario
+## Senario
   한 회사의 웹 서버가 웹사이트를 통해 해킹당했습니다. 저희 팀은 적시에 현장에 도착하여 실행 중인 시스템과 메모리의 포렌식 이미지를 캡처하여 추가 분석을 진행할 수 있었습니다.
   SOC 분석가로서 당신은 해당 이미지를 마운트하여 시스템이 어떻게 침해되었는지, 그리고 공격자가 어떤 작업/명령을 실행했는지 파악해야 합니다.
 
@@ -15,12 +15,10 @@
 
 
 
-
-## 1. 한눈에 보기 (무엇을 분석했고 무엇을 찾았는지 3~5줄, 공격 흐름 한 줄 요약)
-	추후에 다 하고 만들기
 	
-## 2. 분석 환경 (사용한 OS, 도구와 버전, 각 도구를 쓴 용도)
+##  분석 환경 및 자료 (사용한 OS, 도구와 버전, 각 도구를 쓴 용도)
 	> FTK imager, RegistryExplorer, volatility3
+	> memdump.mem(메모리 파일), s4a-challenge4(캡쳐한 파일)
 
 	
 ## 분석 과정
@@ -42,8 +40,9 @@
        		> Microsoft\Windows NT\CurrentVersion
     	• 종료 시간 : 24-09-82-5F-86-ED-D0-01 -> 2015년 9월 12일 18:10:57 -> 2015년 9월 12일 11:10:57(local time, UTC기준)
        		> ControlSet001\Control\Windows
-     	• 유저 : 1005(user1), 1006(hacker)
+     	• 유저 : 500, 501(둘 다 관리자 계정인 듯) 1005(user1), 1006(hacker) 
        		> Domains\Account\Users
+			> 1005랑 1006의 생성된 시점이 약 20초 차이로 수상함
 			
 		+ 시스템 파악을 위해 registry파일들을 clean하게 만들어서 저장해야 분석하기 좋음
     		> ./rla.exe -d "D:\in" --out "D:\out" (log 파일들도 같이 뽑아내야 clean하게 만들 수 있음)
@@ -51,7 +50,19 @@
 			
 ## 첫 단서 찾기 ("웹사이트로 침해됨"이라는 설명을 보고 처음 의심한 곳, 그곳을 고른 이유, 처음 "이상하다"고 느낀 결과)
 	1. 먼저 지금까지 문제 푼 경우 IP쪽이나 application에서 침투가 발생했을 것 같고 여기서 웹사이트랑 연관된 것을 확인해보면 될 것 같다고 생각함
-	2. application은 
+		• Application
+			1. application은 SOFTWARE 레지스트리 내부 어디에 있는지 몰라서 검색하여 루트를 찾아보니 Microsoft\Windows\CurrentVersion\Uninstall에 있는 것을 확인
+				> Oracle VM VirtualBox Guest Additions 4.3.30, XAMPP, Microsoft Visual C++ 2008 Redistributable - x86 9.0.21022(총 3개 발견)
+			2. 이중에서 검색하여서 인터넷에 연관된 것은 XAMPP 한개로 좁혀짐
+		• IP
+			1. volatility3를 이용해 windows.netscan 플러그인을 사용하여 캡쳐 한 당시의 상태를 확인함
+				1. httpd.exe(PID : 2796) -> listening
+				2. FileZilla Server(파일 전송 서버) -> listening
+				3. mysqld.exe(데이터 관리)
+				4. svchost.exe는 established인데 이는 윈도우 기본 서비스라 정상으로 추측
+			2. 여기서도 동일하게 인터넷에 검색해보니 웹이랑 관련된 것은 httpd.exe(appache 관련), FileZilla Server, mysqld.exe로 확인됨
+	2. XAMPP에 대해서 찾아보니 웹 사이트 만들 때 사용하는 종합 파일이고 이 안에 Appache가 중요하게 엮여있는 것을 확인!
+	3. httpd.exe라는 열려있는 문을 통해 들어온 것인가 추측(실제로 local port쪽의 포트 숫자 크기가 커서 사용자가 먼저 연결하려는 것으로 추측)
 
 
 
@@ -61,6 +72,8 @@
 공격 결과 확인 (로그에 나온 파일이 디스크에 실제로 있었는지, 파일 해시, 코드가 하는 일, 웹셸로 실행한 명령과 그 의미)
 서버 안에서 한 일 (로그로 알 수 없어 메모리로 넘어간 이유, 그 프로세스를 고른 이유, 덤프·검색 방법과 검색어를 정한 이유, 찾은 명령을 풀어 쓴 결과)
 지속성 (공격자가 남긴 계정·권한·방화벽 변경, 공격자 것이라고 판단한 근거 여러 개와 각각이 증명하는 것, 확인하지 못한 부분, 해당 MITRE ATT&CK 기법과 고른 이유)
+##  한눈에 보기 (무엇을 분석했고 무엇을 찾았는지 3~5줄, 공격 흐름 한 줄 요약)
+	추후에 다 하고 만들기
 
 4. 타임라인 (시각 기준인 시간대, 사건을 시간순으로 정리, 시각이 확인된 것과 추정한 것 구분)
 
