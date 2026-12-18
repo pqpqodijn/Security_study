@@ -63,6 +63,13 @@
 			2. 여기서도 동일하게 인터넷에 검색해보니 웹이랑 관련된 것은 httpd.exe(appache 관련), FileZilla Server, mysqld.exe로 확인됨
 	2. XAMPP에 대해서 찾아보니 웹 사이트 만들 때 사용하는 종합 파일이고 이 안에 Appache가 중요하게 엮여있는 것을 확인!
 	3. httpd.exe라는 열려있는 문을 통해 들어온 것인가 추측(실제로 local port쪽의 포트 숫자 크기가 커서 사용자가 먼저 연결하려는 것으로 추측)
+	4. httpd는 찾아보니 웹 서버 프로그램이고 이를 확인할 때 로그들을 보면 좋은데 로그들의 경로는 httpd.conf라는 설정 파일에 있는 것을 알게됨
+	5. httpd.conf를 찾아서 보니 error.log랑 access.log에 대해서 봐야 할 것 같음
+		<img width="377" height="80" alt="image" src="https://github.com/user-attachments/assets/21e03e05-b020-44a6-bb83-e8d0242a9118" />
+		<img width="291" height="102" alt="image" src="https://github.com/user-attachments/assets/1b204750-daf6-4d1a-b305-792fde3e435c" />
+	6.
+
+
 
 
 
