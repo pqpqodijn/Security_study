@@ -5,7 +5,7 @@
 * **Target File / URL**: https://cyberdefenders.org/blueteam-ctf-challenges/injector/
 
 ---
-먼저 문제 풀기에 앞서 이번 문제는 시나리오를 통해 스스로 분석 후 추후 문제를 통해 발견한 내용들과 대조하며 풀었습니다.(with cluade 조언)
+먼저 문제 풀기에 앞서 이번 write up은 cyberdefenders의 문제들을 다 풀어보고 문항들의 흐름을 참고해서 다시 처음부터 분석해보는 식으로 작성되었습니다.(with cluade 조언)
 
 ## senario
   한 회사의 웹 서버가 웹사이트를 통해 해킹당했습니다. 저희 팀은 적시에 현장에 도착하여 실행 중인 시스템과 메모리의 포렌식 이미지를 캡처하여 추가 분석을 진행할 수 있었습니다.
