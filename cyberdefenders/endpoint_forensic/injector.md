@@ -44,10 +44,14 @@
        		> ControlSet001\Control\Windows
      	• 유저 : 1005(user1), 1006(hacker)
        		> Domains\Account\Users
+			
+		+ 시스템 파악을 위해 registry파일들을 clean하게 만들어서 저장해야 분석하기 좋음
+    		> ./rla.exe -d "D:\in" --out "D:\out" (log 파일들도 같이 뽑아내야 clean하게 만들 수 있음)
 
 			
 ## 첫 단서 찾기 ("웹사이트로 침해됨"이라는 설명을 보고 처음 의심한 곳, 그곳을 고른 이유, 처음 "이상하다"고 느낀 결과)
-	1. 먼저 IP쪽이나 애플
+	1. 먼저 지금까지 문제 푼 경우 IP쪽이나 application에서 침투가 발생했을 것 같고 여기서 웹사이트랑 연관된 것을 확인해보면 될 것 같다고 생각함
+	2. application은 
 
 
 
@@ -78,28 +82,7 @@
   6. 목적 달성(뭘 한건가?)
   7. 타임라인
 
-# 분석 과정
-  1. 혹시나 파일이 변경되는 것을 확인하기 위해 sha1를 확인하고 저장함
-     • sha1sum "/mnt/d/23-Injector/temp_extract_dir/Breach/memdump.mem" > /mnt/d/sha1
-       -> 5f3fc1682f0cc969240627be9241dd59c1fdb833  /mnt/d/23-Injector/temp_extract_dir/Breach/memdump.mem
-  2. 시스템 파악을 위해 registry파일들을 clean하게 만들어서 저장함
-     • ./rla.exe -d "D:\in" --out "D:\out" (log 파일들도 같이 뽑아내야 clean하게 만들 수 있음)
 
-## 1. 시스템 파악
-  1. clean하게 만든 SYSTEM, SOFTWARE, SAM registry로 시스템 정보들을 확인함
-     
-     • computername : WIN-L0ZZQ76PMUF
-       > ControlSet001\Control\ComputerName\ComputerName
-     • active Time zone : 420
-       > ControlSet001\Control\TimeZoneInformation
-     • IP : 빈칸(?)
-       > ControlSet001\Services\Tcpip\Parameters\Interfaces
-     • OS : Windows Server (R) 2008 Standard, 6.0 version
-       > Microsoft\Windows NT\CurrentVersion
-     • 종료 시간 : 24-09-82-5F-86-ED-D0-01 -> 2015년 9월 12일 18:10:57 -> 2015년 9월 12일 11:10:57(local time, UTC기준)
-       > ControlSet001\Control\Windows
-     • 유저 : 1005(user1), 1006(hacker)
-       > Domains\Account\Users
 
   ## 2. 공격 표면
   	1. 일단 어느 곳으로 침투가 가능한지 생각해 봤을 때 경험상 IP 혹은 특정 애플리케이션으로 많이 들어왔던 것 같음
