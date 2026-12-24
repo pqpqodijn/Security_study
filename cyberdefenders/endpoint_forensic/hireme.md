@@ -122,24 +122,23 @@
 	  		-> https://download.skype.com/s4l/download/win/Skype-8.41.0.54.exe
 
   ### Q17. What is the domain name of the website Karen browsed on Alpaca care that the file AlpacaCare.docx is based on?
-      1. 
-
- 
-			
-
-		
-  ### 사건 요약(3줄)
-		1. hfs.exe(파일 공유 프로그램)에서 wscript.exe(12번 문제)vbs를 실행했고 UWkpjFjDzM.exe가 생긴 듯
-		2. 악성 코드로 인해서 피해자가 공격자 IP에 접근(10.0.0.106) 즉 reverse shell임
-				• port가 4444명 공격자로 의심해볼 가치 있음
-		3. meterpreter로 공격당함
+      1. AlpacaCare.docx랑 관련된 것이니 이를 FTK imager에서 추출 후 파일을 열어서 분석함
+	  2. 파일 상단에 
+	  		Home
+			About Us
+			Contact Us
+			About Alpacas
+			FAQ
+			On-line Store 라는 문구에 URL이 하이퍼링크로 걸린 것 발견
+<img width="512" height="161" alt="image" src="https://github.com/user-attachments/assets/ad795128-3998-4230-8ac3-2c27dec6b7a7" />
+	  		-> palominoalpacafarm.com
 
 
 
 ### 소감
-1. 127대역은 보통 외부와 연결하지 않는 대역임을 알게됨.
-2. mftparser, vad(visual address descriptor), shimcache등 새로운 명령어와 분석 방법을 알게됨.
-3. 아직도 모르는게 많아서 검색을 통해 풀어야 한다는게 아쉬움..
+1. 이전에는 skype를 pst파일로만 분석했는데 ost 파일로도 분석을 체험해 보고 다양한 파일이 있는 것을 알게됨
+2. 프로그램 관련해서 레지스트리에 빠르게 살펴볼 3가지의 경로를 알게 되어서 앞으로도 유용하게 쓸 것 같음
+3. chrome에서 내가 원하는 정보를 얻을 수 있는 주요 파일들을 알게 되었는데 firefox나 다른 웹 브라우저 폴더 내부에도 비슷한게 있을 것 같아서 공부해야 할 것 같음
 • 
 
        
