@@ -27,8 +27,10 @@
   ### Q3. What is the hostname of the computer?
       1. computer의 hostname에 관해서 물어보니 이 해당 컴퓨터의 이름을 물어보는 것이고 이는 SYSTEM에 들어있음
 	  2. 일단 select에 들어가서 current 값이 뭔지 확인하고 해당 번호의 controlset000파일을 분석해야함(그게 실제 사용중인 파일임)
-<img width="175" height="64" alt="image" src="https://github.com/user-attachments/assets/6d17faab-e2e2-4b23-9ccb-24572bba04b8" />
 	  3. 그 후 controlset001\control\computername\computername에 들어가면 해당 이름을 알 수 있음
+	  
+<img width="175" height="64" alt="image" src="https://github.com/user-attachments/assets/6d17faab-e2e2-4b23-9ccb-24572bba04b8" />
+
 <img width="242" height="103" alt="image" src="https://github.com/user-attachments/assets/2e3f65ed-40a2-4751-bb73-e8300b37e9c9" />
 			-> TOTALLYNOTAHACK
 
