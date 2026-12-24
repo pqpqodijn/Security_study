@@ -5,28 +5,39 @@
 * **Target File / URL**: https://cyberdefenders.org/blueteam-ctf-challenges/hireme/
 
 ---
-• 
+
 
   ### Q1. What is the administrator's username?
-      1. 일단 user에 관한 정보들이니 2번 partition의 windows/system32/config 에서 SAM, SOFTWARE, SYSTEM, SECURITY, DEFAULT 등 필요한 registry들을 LOG 파일들이랑 뽑아냄
+      1. 일단 user에 관한 정보들이니 2번 partition의 windows\system32\config 에서 SAM, SOFTWARE, SYSTEM, SECURITY, DEFAULT 등 필요한 registry들을 LOG 파일들이랑 뽑아냄
 	  2. rla.exe를 이용해서 dirty한 상태 -> clean한 상태로 바꾸고 registry explorer로 SAM 파일을 분석함
 	  3. domains/account/users 에는 해당 컴퓨터의 window 로그인할 수 있는 계정들이 담겨 있음
-	  		<img width="463" height="299" alt="image" src="https://github.com/user-attachments/assets/a351054e-9995-4a41-ac53-980e7dc93a43" />
+	  	<img width="463" height="299" alt="image" src="https://github.com/user-attachments/assets/a351054e-9995-4a41-ac53-980e7dc93a43" />
 	  4. 그렇기에 여기서 administrator가 적힌 유저를 찾을 수 있음
-	  	-> Karen
+	  		-> Karen
       
   ### Q2. What is the OS's build number?
       1. OS build number은 SYSTEM에 존재함
-	  2. 먼저 SOFTWARE에 들어가서 mincrosoft/windowsnt/currentversion에 들어가면 currentbuildnumber의 값으로 알 수 있음
+	  2. 먼저 SOFTWARE에 들어가서 mincrosoft\windowsnt\currentversion에 들어가면 currentbuildnumber의 값으로 알 수 있음
 	  	<img width="330" height="287" alt="image" src="https://github.com/user-attachments/assets/dea31920-197f-4c8f-9a8b-c5e6a318e050" />
-	  	-> 16299
+	  		-> 16299
 			
 
   ### Q3. What is the hostname of the computer?
-      1. 
+      1. computer의 hostname에 관해서 물어보니 이 해당 컴퓨터의 이름을 물어보는 것이고 이는 SYSTEM에 들어있음
+	  2. 일단 select에 들어가서 current 값이 뭔지 확인하고 해당 번호의 controlset000파일을 분석해야함(그게 실제 사용중인 파일임)
+	  	<img width="175" height="64" alt="image" src="https://github.com/user-attachments/assets/6d17faab-e2e2-4b23-9ccb-24572bba04b8" />
+	  3. 그 후 controlset001\control\computername\computername에 들어가면 해당 이름을 알 수 있음
+	  	<img width="242" height="103" alt="image" src="https://github.com/user-attachments/assets/2e3f65ed-40a2-4751-bb73-e8300b37e9c9" />
+			-> TOTALLYNOTAHACK
+
 
   ### Q4. A messaging application was used to communicate with a fellow Alpaca enthusiest. What is the name of the software?
-      1.
+      1. 해당 질문은 컴퓨터에 설치된 application에 대해서 살펴봐야 하는데 이에 해당되는 경로를 잘 모르기에 찾아봄
+	  	• mincrosoft\windows\currentversion\uninstall(64비트 프로그램)
+		• WOW6432Node\mincrosoft\windows\currentverison\uninstall(32비트용 프로그램)
+		• mincrosoft\windows\currentversion\app paths(실행파일 주소록)
+	  2. 
+
 		
   ### Q5. What is the zip code of the administrator's post?
       1. 
