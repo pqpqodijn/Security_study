@@ -36,11 +36,25 @@
 	  	• mincrosoft\windows\currentversion\uninstall(64비트 프로그램)
 		• WOW6432Node\mincrosoft\windows\currentverison\uninstall(32비트용 프로그램)
 		• mincrosoft\windows\currentversion\app paths(실행파일 주소록)
-	  2. 
-
-		
+	  2. 해당 경로로 전부 다 가보니 32비트용 프로그램과 실행파일 주소록에 Skype 존재하는 것 확인(정확히는 서로 다른 프로그램임)
+	  	<img width="1220" height="71" alt="image" src="https://github.com/user-attachments/assets/2bfaaf88-0b55-49c3-baac-521079b28093" />
+		<img width="1269" height="184" alt="image" src="https://github.com/user-attachments/assets/20e522d9-ff4c-45cd-b42a-75e3055588ea" />
+			-> skype
+	
   ### Q5. What is the zip code of the administrator's post?
-      1. 
+      1. zip code(우편번호)는 skype 내용을 통해 알 수 있나 해서 먼저 skype의 분석할 주요 파일들을 검색해보니 pst 혹은 ost 파일들을 가지고 각 해당 viewer로 보면 된다는 것을 알게됨
+	  2. 근데 문제는 내용들을 전부 봤는데 zip code에 관해서는 찾아볼 수 없었음
+	  3. 그럼 어딘가 zip code를 적거나 사용한 기록을 찾아봐야 한다고 생각 했지만 karen이라는 주어진 유저 폴더에서 어떤 파일에 저장되는지는 잘 모르겠음
+	  	• data라 MTF, registry, evtx에는 없고 DB 파일을 찾아야한다고 생각함
+	  4. 파일 구조중에 karen\appdata\local\google\chrome이라는 큰 웹을 통해서 여기에 담긴 기록이면 확인할 수 있을 것이라 생각함
+	  5. 해당 내부에서 어떤 것들을 봐야하는지 claude에게 물어봄
+	  	• 검색, 방문, 다운로드 -> history
+		• 입력 칸에 친 내용 -> web data
+		• 사이트마다 계정 -> login data 로 많이 찾는 파일들에 대해서 알게됨
+	  6. 특히 여기서 web data의 autofill에 주소 관련된 정보들이 있는 것을 확인하고 추출 후 db로 확장자를 바꿔서 DB browser 도구를 통해 분석함(1번 문제를 통해 관리자는 karen이라는 것을 알고 있음)
+	  	<img width="557" height="178" alt="image" src="https://github.com/user-attachments/assets/97ab6748-1fcb-4fa1-aeda-9a6732e70b67" />
+			-> 19709
+
 
   ### Q6. What are the initials of the person who contacted the admin user from TAAUSAI?
       1. 
