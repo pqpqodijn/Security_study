@@ -106,13 +106,20 @@
 
 
   ### Q14. When was the admin user password last changed?
-      1. 
-	
+      1. 유저와 관련된 것이니 SAM registry에 들어가서 domains\user에서 확인할 수 있음
+<img width="642" height="354" alt="image" src="https://github.com/user-attachments/assets/8c3af9a7-2e6e-406d-82aa-f163fe5f30f0" />
+
   ### Q15. What version of Chrome is installed on the machine?
-      1. 
+      1. 4번 문제에서 언급한 3가지의 경로를 통해 가보면 됨
+	  2. 다만 app path는 실제 없는데 존재하는 경우도 있고 불확실해서 나머지 2개를 우선순위로 봐야할 것 같음
+	  3. 32비트용 프로그램 경로에서 찾음
+<img width="474" height="326" alt="image" src="https://github.com/user-attachments/assets/9c184003-b45e-4b97-8b83-3ce563a785dd" />
+	  		-> 72.0.3626.121
       
   ### Q16. What is the URL used to download Skype?
-      1. 
+      1. 다운로드 기록이니 5번 문제에서 공부한 history 파일을 통해 볼 수 있을 거라고 생각함
+<img width="725" height="205" alt="image" src="https://github.com/user-attachments/assets/81b42c6e-6a4c-4f6e-a401-757f0c69da8b" />
+	  		-> https://download.skype.com/s4l/download/win/Skype-8.41.0.54.exe
 
   ### Q17. What is the domain name of the website Karen browsed on Alpaca care that the file AlpacaCare.docx is based on?
       1. 
