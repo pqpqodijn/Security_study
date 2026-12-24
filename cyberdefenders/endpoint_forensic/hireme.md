@@ -12,7 +12,7 @@
 	  2. rla.exe를 이용해서 dirty한 상태 -> clean한 상태로 바꾸고 registry explorer로 SAM 파일을 분석함
 	  3. domains/account/users 에는 해당 컴퓨터의 window 로그인할 수 있는 계정들이 담겨 있음
 	  
-	  	<img width="463" height="299" alt="image" src="https://github.com/user-attachments/assets/a351054e-9995-4a41-ac53-980e7dc93a43" />
+<img width="463" height="299" alt="image" src="https://github.com/user-attachments/assets/a351054e-9995-4a41-ac53-980e7dc93a43" />
 		
 	  4. 그렇기에 여기서 administrator가 적힌 유저를 찾을 수 있음
 	  		-> Karen
@@ -20,16 +20,16 @@
   ### Q2. What is the OS's build number?
       1. OS build number은 SYSTEM에 존재함
 	  2. 먼저 SOFTWARE에 들어가서 mincrosoft\windowsnt\currentversion에 들어가면 currentbuildnumber의 값으로 알 수 있음
-	  	<img width="330" height="287" alt="image" src="https://github.com/user-attachments/assets/dea31920-197f-4c8f-9a8b-c5e6a318e050" />
+<img width="330" height="287" alt="image" src="https://github.com/user-attachments/assets/dea31920-197f-4c8f-9a8b-c5e6a318e050" />
 	  		-> 16299
 			
 
   ### Q3. What is the hostname of the computer?
       1. computer의 hostname에 관해서 물어보니 이 해당 컴퓨터의 이름을 물어보는 것이고 이는 SYSTEM에 들어있음
 	  2. 일단 select에 들어가서 current 값이 뭔지 확인하고 해당 번호의 controlset000파일을 분석해야함(그게 실제 사용중인 파일임)
-	  	<img width="175" height="64" alt="image" src="https://github.com/user-attachments/assets/6d17faab-e2e2-4b23-9ccb-24572bba04b8" />
+<img width="175" height="64" alt="image" src="https://github.com/user-attachments/assets/6d17faab-e2e2-4b23-9ccb-24572bba04b8" />
 	  3. 그 후 controlset001\control\computername\computername에 들어가면 해당 이름을 알 수 있음
-	  	<img width="242" height="103" alt="image" src="https://github.com/user-attachments/assets/2e3f65ed-40a2-4751-bb73-e8300b37e9c9" />
+<img width="242" height="103" alt="image" src="https://github.com/user-attachments/assets/2e3f65ed-40a2-4751-bb73-e8300b37e9c9" />
 			-> TOTALLYNOTAHACK
 
 
@@ -39,8 +39,8 @@
 		• WOW6432Node\mincrosoft\windows\currentverison\uninstall(32비트용 프로그램)
 		• mincrosoft\windows\currentversion\app paths(실행파일 주소록)
 	  2. 해당 경로로 전부 다 가보니 32비트용 프로그램과 실행파일 주소록에 Skype 존재하는 것 확인(정확히는 서로 다른 프로그램임)
-	  	<img width="1220" height="71" alt="image" src="https://github.com/user-attachments/assets/2bfaaf88-0b55-49c3-baac-521079b28093" />
-		<img width="1269" height="184" alt="image" src="https://github.com/user-attachments/assets/20e522d9-ff4c-45cd-b42a-75e3055588ea" />
+<img width="1220" height="71" alt="image" src="https://github.com/user-attachments/assets/2bfaaf88-0b55-49c3-baac-521079b28093" />
+<img width="1269" height="184" alt="image" src="https://github.com/user-attachments/assets/20e522d9-ff4c-45cd-b42a-75e3055588ea" />
 			-> skype
 	
   ### Q5. What is the zip code of the administrator's post?
@@ -54,28 +54,28 @@
 		• 입력 칸에 친 내용 -> web data
 		• 사이트마다 계정 -> login data 로 많이 찾는 파일들에 대해서 알게됨
 	  6. 특히 여기서 web data의 autofill에 주소 관련된 정보들이 있는 것을 확인하고 추출 후 db로 확장자를 바꿔서 DB browser 도구를 통해 분석함(1번 문제를 통해 관리자는 karen이라는 것을 알고 있음)
-	  	<img width="557" height="178" alt="image" src="https://github.com/user-attachments/assets/97ab6748-1fcb-4fa1-aeda-9a6732e70b67" />
+<img width="557" height="178" alt="image" src="https://github.com/user-attachments/assets/97ab6748-1fcb-4fa1-aeda-9a6732e70b67" />
 			-> 19709
 
 
   ### Q6. What are the initials of the person who contacted the admin user from TAAUSAI?
       1. 이니셜은 아까 skype로 내용들 볼 때 발견 했기에 skype의 ost파일을 ost viewer도구를 이용해 다시 확인함
-	  	<img width="919" height="430" alt="image" src="https://github.com/user-attachments/assets/ef76c84f-cefb-48d8-9a39-cc0d7f2b5bd8" />
+<img width="919" height="430" alt="image" src="https://github.com/user-attachments/assets/ef76c84f-cefb-48d8-9a39-cc0d7f2b5bd8" />
 	  		-> MS
 
   ### Q7. How much money was TAAUSAI willing to pay upfront?
       1. 내용을 읽어보다 보면 확인할 수 있음
-	  	<img width="1176" height="496" alt="image" src="https://github.com/user-attachments/assets/855e9ceb-f1d0-41ce-b0a3-4f3d92445c74" />
+<img width="1176" height="496" alt="image" src="https://github.com/user-attachments/assets/855e9ceb-f1d0-41ce-b0a3-4f3d92445c74" />
 			-> 150000
 				
   ### Q8. What country is the admin user meeting the hacker group in?
       1. 만나는 위치를 도분초로 표현한 것을 알 수 있음 -> 인터넷에 검색하면 위치 나옴
-	  	<img width="1180" height="570" alt="image" src="https://github.com/user-attachments/assets/a7bbb2bd-b22b-427b-9977-28b9e2594acb" />
+<img width="1180" height="570" alt="image" src="https://github.com/user-attachments/assets/a7bbb2bd-b22b-427b-9977-28b9e2594acb" />
 			-> Egypt
 
   ### Q9. What is the machine's timezone? (Use the three-letter abbreviation)
       1. 기계의 timezone은 SYSTEM 레지스트리의 controlset001\control\timezoneinformation에서 확인 가능
-	  	<img width="1256" height="482" alt="image" src="https://github.com/user-attachments/assets/e843a69d-ad78-4259-9d69-e67fc8c6d558" />
+<img width="1256" height="482" alt="image" src="https://github.com/user-attachments/assets/e843a69d-ad78-4259-9d69-e67fc8c6d558" />
 			-> UTC
 
   ### Q10. When was AlpacaCare.docx last accessed?
@@ -88,18 +88,18 @@
   ### Q11. There was a second partition on the drive. What is the letter assigned to it?
       1. drive이니 SYSTEM registry에 있을 것으로 추측함
 	  2. 예전에 KAPE사용하면서 mount한다는 용어가 기억나 관련 용어를 처음부터 찾아보니 mounteddrive라는 폴더 발견
-	  	<img width="788" height="319" alt="image" src="https://github.com/user-attachments/assets/089d346a-e97e-4de0-803c-b8021516ee9f" />
+<img width="788" height="319" alt="image" src="https://github.com/user-attachments/assets/089d346a-e97e-4de0-803c-b8021516ee9f" />
 	  3. second partition이니 기존 C랑 D를 제외하고 새롭게 이름이 붙여진 것으로 입력해봄
 	  		-> A
       
   ### Q12. What is the answer to the question Company's manager asked Karen?
       1. Skype 내용에 있음
-	  	<img width="1128" height="430" alt="image" src="https://github.com/user-attachments/assets/863aca58-3c0c-4e2a-b10c-166a8f39a8c4" />
+<img width="1128" height="430" alt="image" src="https://github.com/user-attachments/assets/863aca58-3c0c-4e2a-b10c-166a8f39a8c4" />
 			-> TheCardCriesNoMore
 		
   ### Q13. What is the job position offered to Karen? (3 words, 2 spaces in between)
       1. Skype 내용에 있음	
-	  	<img width="910" height="196" alt="image" src="https://github.com/user-attachments/assets/b04e2c6e-d9e8-4547-a586-3d67c0e34fd9" />
+<img width="910" height="196" alt="image" src="https://github.com/user-attachments/assets/b04e2c6e-d9e8-4547-a586-3d67c0e34fd9" />
 			-> Cyber Security Analyst
 
 
