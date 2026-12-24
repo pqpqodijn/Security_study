@@ -57,28 +57,49 @@
 
 
   ### Q6. What are the initials of the person who contacted the admin user from TAAUSAI?
-      1. 
+      1. 이니셜은 아까 skype로 내용들 볼 때 발견 했기에 skype의 ost파일을 ost viewer도구를 이용해 다시 확인함
+	  	<img width="919" height="430" alt="image" src="https://github.com/user-attachments/assets/ef76c84f-cefb-48d8-9a39-cc0d7f2b5bd8" />
+	  		-> MS
 
   ### Q7. How much money was TAAUSAI willing to pay upfront?
-      1. 
+      1. 내용을 읽어보다 보면 확인할 수 있음
+	  	<img width="1176" height="496" alt="image" src="https://github.com/user-attachments/assets/855e9ceb-f1d0-41ce-b0a3-4f3d92445c74" />
+			-> 150000
 				
   ### Q8. What country is the admin user meeting the hacker group in?
-      1. 
- 
+      1. 만나는 위치를 도분초로 표현한 것을 알 수 있음 -> 인터넷에 검색하면 위치 나옴
+	  	<img width="1180" height="570" alt="image" src="https://github.com/user-attachments/assets/a7bbb2bd-b22b-427b-9977-28b9e2594acb" />
+			-> Egypt
+
   ### Q9. What is the machine's timezone? (Use the three-letter abbreviation)
-      1. 
+      1. 기계의 timezone은 SYSTEM 레지스트리의 controlset001\control\timezoneinformation에서 확인 가능
+	  	<img width="1256" height="482" alt="image" src="https://github.com/user-attachments/assets/e843a69d-ad78-4259-9d69-e67fc8c6d558" />
+			-> UTC
 
   ### Q10. When was AlpacaCare.docx last accessed?
-      1. 
+      1. AlpacaCare.docx는 문서이니 FTK imager에서 쉽게 찾을 수 있을 것임
+	  2. 다만 FTK imager는 이름을 가지고 파일이 저장된 위치로 이동 및 발견이 안됨
+	  3. 해당 왼쪽 tree 맨 위 폴더를 우클릭후 Export directory listing.. 버튼을 통해 리스트들을 csv파일로 확인 가능함(생성 시간도 확인 가능)
+	  	<img width="328" height="266" alt="image" src="https://github.com/user-attachments/assets/3c505e12-2362-414c-9b1f-56837a93fc37" />
+			-> 2019-03-17 21:52
 	        
   ### Q11. There was a second partition on the drive. What is the letter assigned to it?
-      1. 
+      1. drive이니 SYSTEM registry에 있을 것으로 추측함
+	  2. 예전에 KAPE사용하면서 mount한다는 용어가 기억나 관련 용어를 처음부터 찾아보니 mounteddrive라는 폴더 발견
+	  	<img width="788" height="319" alt="image" src="https://github.com/user-attachments/assets/089d346a-e97e-4de0-803c-b8021516ee9f" />
+	  3. second partition이니 기존 C랑 D를 제외하고 새롭게 이름이 붙여진 것으로 입력해봄
+	  		-> A
       
   ### Q12. What is the answer to the question Company's manager asked Karen?
-      1. 
+      1. Skype 내용에 있음
+	  	<img width="1128" height="430" alt="image" src="https://github.com/user-attachments/assets/863aca58-3c0c-4e2a-b10c-166a8f39a8c4" />
+			-> TheCardCriesNoMore
 		
   ### Q13. What is the job position offered to Karen? (3 words, 2 spaces in between)
-      1. 
+      1. Skype 내용에 있음	
+	  	<img width="910" height="196" alt="image" src="https://github.com/user-attachments/assets/b04e2c6e-d9e8-4547-a586-3d67c0e34fd9" />
+			-> Cyber Security Analyst
+
 
   ### Q14. When was the admin user password last changed?
       1. 
