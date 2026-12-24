@@ -8,14 +8,14 @@
 
 
   ### Q1. What is the administrator's username?
-      1. 일단 user에 관한 정보들이니 2번 partition의 windows\system32\config 에서 SAM, SOFTWARE, SYSTEM, SECURITY, DEFAULT 등 필요한 registry들을 LOG 파일들이랑 뽑아냄
-	  2. rla.exe를 이용해서 dirty한 상태 -> clean한 상태로 바꾸고 registry explorer로 SAM 파일을 분석함
-	  3. domains/account/users 에는 해당 컴퓨터의 window 로그인할 수 있는 계정들이 담겨 있음
+1. 일단 user에 관한 정보들이니 2번 partition의 windows\system32\config 에서 SAM, SOFTWARE, SYSTEM, SECURITY, DEFAULT 등 필요한 registry들을 LOG 파일들이랑 뽑아냄
+2. rla.exe를 이용해서 dirty한 상태 -> clean한 상태로 바꾸고 registry explorer로 SAM 파일을 분석함
+3. domains/account/users 에는 해당 컴퓨터의 window 로그인할 수 있는 계정들이 담겨 있음
 	  
 <img width="463" height="299" alt="image" src="https://github.com/user-attachments/assets/a351054e-9995-4a41-ac53-980e7dc93a43" />
 		
-	  4. 그렇기에 여기서 administrator가 적힌 유저를 찾을 수 있음
-	  		-> Karen
+4. 그렇기에 여기서 administrator가 적힌 유저를 찾을 수 있음
+	-> Karen
       
   ### Q2. What is the OS's build number?
       1. OS build number은 SYSTEM에 존재함
