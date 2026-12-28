@@ -18,15 +18,15 @@
 	8. 처음에는 그냥 사용해 봤는데 이상하게 나옴(8-1), 그래서 압축 방식으로 디코딩 해보니 결과가 나옴(8-2)
 
 
-(3-1)
+### (3-1)
 <img width="521" height="281" alt="image" src="https://github.com/user-attachments/assets/24eace1f-736f-4246-85cc-fe1e99c3a987" />
-(4-1)
+### (4-1)
 <img width="679" height="89" alt="image" src="https://github.com/user-attachments/assets/e978d269-9db1-4505-a93b-2fd17394b9aa" />
-(5-1)
+### (5-1)
 <img width="851" height="221" alt="image" src="https://github.com/user-attachments/assets/1f310f24-f233-42c8-8b7a-7fc457b3a8b2" />
-(8-1)
+### (8-1)
 <img width="846" height="137" alt="image" src="https://github.com/user-attachments/assets/b78bfb1c-0f7d-4826-862a-935a0750b6d7" />
-(8-2)
+### (8-2)
 <img width="847" height="42" alt="image" src="https://github.com/user-attachments/assets/6bfe7edf-cc7f-4f72-984e-df079c3ed038" />
 
 
