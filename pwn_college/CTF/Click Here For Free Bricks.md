@@ -44,30 +44,40 @@
 
 <img width="1196" height="424" alt="image" src="https://github.com/user-attachments/assets/46702731-b8ad-4c10-9061-51f016b05222" />
 
-		- 그 후 대화내용이 큰 74.125.0.170이 있어서 확인해보니 이를 가서 내용 처음에 사이트 이름이 보임(그러나 이또한 찾는 다운로드 사이트는 아님)
-		- claude에게 이러한 형식들만 나오게 필터링 가능하냐고 물어보니 "tls.handshake.extensions_server_name"라는 필터를 알려줌
+		- 그 후 대화내용이 큰 74.125.0.170이 있어서 확인해보니 이를 가서 내용 처음에 사이트 이름이 보임.(그러나 이또한 찾는 다운로드 사이트는 아님)
+		- claude에게 이러한 형식들만 나오게 필터링 가능하냐고 물어보니 "tls.handshake.extensions_server_name"라는 필터를 알려줌.
 
 <img width="1149" height="433" alt="image" src="https://github.com/user-attachments/assets/d51411f3-deaf-4a14-b863-d6527107b283" />
 
 		- 그러나 막상 의심할만한 사이트를 발견 못함. 다시 처음부터 생각해 봐야 할 것 같음
 
-	6. 시나리오에서는 어디 사이트인지 안 물어보고 다운로드한 파일 자체에 대한 내용이 필요하기에  다운로드에 대해서 집중해보기로 함
+	6. 시나리오에서는 어디 사이트인지 안 물어보고 다운로드한 파일 자체에 대한 내용이 필요하기에  다운로드에 대해서 집중해보기로 함.
 		- 다운로드를 하는 순간을 capture 한 것이니 다운로드는 했을 것이고 그럼 아까 추측한 대로 http의 응답이 200인 것이 있을 거임. 이를 기준으로 찾기로 함.(추후 찾아보니 file -> export object -> 원하는 프로토콜 선택하면 파일들이 wireshark에서 나온다는 것을 알게됨.....)
 
 <img width="713" height="144" alt="image" src="https://github.com/user-attachments/assets/0a04be95-0155-42ef-b4a5-b615f4c7079c" />
 
     	- 정답과 거리가 먼 것들은 치우면 python관련된 파일이 한 개랑 아무것도 안 적힌 두개가 남음
-		- 두개 다 http 따라가기로 내용을 보니 installer.py 와 luncher에 관한 것으로 확인됨
-		
+		- 두개 다 http 따라가기로 내용을 보니 installer.py 와 luncher에 관한 것으로 확인됨..
 
+<img width="1050" height="245" alt="image" src="https://github.com/user-attachments/assets/145e00af-79aa-44c1-a019-e6fcd10b51a6" />
 
+<img width="1180" height="176" alt="image" src="https://github.com/user-attachments/assets/1fc793ac-834c-4723-972a-444e9b9cc8f5" />
+
+		- file -> export object로 두개의 파일들을 추출함
+		- installer.py는 내용이 무언가 다른 파일을 디코딩 하는 형식이였음.(이 가상서버에서는 네트워크 연결이 안되어 여기에 필요한 도구를 pip로 설치 못해 claude에게 같은 과정인 코드를 만들어 달라고함)
+		- launcher를 리눅스에서 file로 분석하니 그냥 data라고 나오는 것을 보고 claude에게 물어보니 암호화가 되어 있어 이 형식으로 나온다고 답변받음....!!!!
+	7.  installer.py를 이용해 lancher를 복호화 한 뒤 hash를 추출한 뒤 대회랑 관련된 이름을 virustotal에서 발견 후 flagCheck에 입력하면 결과가 나옴.
+		- 해쉬는 sha256sum을 사용해 e7a09064fc40dd4e5dd2e14aa8dad89b328ef1b1fdb3288e4ef04b0bd497ccae 얻어냄.
+		- 이름은 TheZoo_e7a09064fc40dd4e5dd2e14aa8dad89b328ef1b1fdb3288e4ef04b0bd497ccae로 정답 형식과 비슷해서 발견함.
+
+<img width="1366" height="639" alt="image" src="https://github.com/user-attachments/assets/b970c396-1c29-46b6-9f6b-4c74322d1a06" />
 
 	 
 ### 소감
-1. 이전에는 skype를 pst파일로만 분석했는데 ost 파일로도 분석을 체험해 보고 다양한 파일이 있는 것을 알게됨
-2. 프로그램 관련해서 레지스트리에 빠르게 살펴볼 3가지의 경로를 알게 되어서 앞으로도 유용하게 쓸 것 같음
-3. chrome에서 내가 원하는 정보를 얻을 수 있는 주요 파일들을 알게 되었는데 firefox나 다른 웹 브라우저 폴더 내부에도 비슷한게 있을 것 같아서 공부해야 할 것 같음
-• 
+1. 처음에 이런 문제들을 cyberdefenders에서 풀 때는 ip부터 다 찾아야 하기에 익숙하게 접근했지만 다른 방법이 있었고 이를 처음부터 생각 못해낸 것이 아쉬웠음..
+2. wireshark에서 파일 추출하는 법을 배웠지만 모든 내용의 파일들이 목록에 뜨지는 않는 단점을 배움
+
+
 
        
 
