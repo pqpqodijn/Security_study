@@ -1,4 +1,4 @@
-<img width="401" height="140" alt="스크린샷 2026-12-31 234610" src="https://github.com/user-attachments/assets/a645cb79-6f47-4c3e-a189-8dd0362c9908" /># [network] Last Byte Standing (medium)
+# [network] Last Byte Standing (medium)
 
 * **Platform / Source**: pwn.college / UTCTF 2026
 * **Category**: network
